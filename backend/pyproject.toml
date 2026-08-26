@@ -1,0 +1,47 @@
+[tool.poetry]
+name = "personal-dashboard-ai-orchestra"
+version = "0.1.0"
+description = "AI Orchestra Dashboard - Multi-agent system with FastAPI"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{ include = "personal_dashboard_ai_orchestra", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.115.0"
+uvicorn = { version = "^0.34.0", extras = ["standard"] }
+sqlalchemy = "^2.0.0"
+psycopg2-binary = "^2.9.0"
+alembic = "^1.13.0"
+celery = "^5.4.0"
+redis = "^5.0.0"
+python-dotenv = "^1.0.0"
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+httpx = "^0.28.0"
+python-multipart = "^0.0.20"
+asyncpg = "^0.31.0"
+tenacity = "^9.1.4"
+feedparser = "^6.0.14"
+newspaper3k = "^0.2.8"
+beautifulsoup4 = "^4.15.0"
+lxml = "^6.1.2"
+lxml-html-clean = "^0.4.5"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-asyncio = "^0.23.0"
+black = "^24.0.0"
+ruff = "^0.8.0"
+mypy = "^1.8.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+asyncio_mode = "auto"
